@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Um Pedido Especial ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #fff0f0 0%, #ffdde1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            animation: pulsar 2s infinite;
+        }
+
+        p.obs {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .container-botoes {
+            display: flex;
+            gap: 50px; /* Garante distância inicial */
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100px;
+            position: relative;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        #sim {
+            background-color: #ff4d6d;
+            color: white;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        #sim:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #nao {
+            background-color: #808080;
+            color: white;
+            position: relative; /* Começa no fluxo normal, longe do sim */
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Mensagem final escondida */
+        #mensagem-final {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.2);
+            z-index: 100;
+            border: 3px solid #ff4d6d;
+        }
+
+        #mensagem-final h2 {
+            color: #ff4d6d;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="conteudo">
+        <h1>Quer namorar comigo? 🥰</h1>
+        <p class="obs">obs: não tente clicar no "não" 😅</p>
+
+        <div class="container-botoes">
+            <button id="sim" onclick="celebrar()">SIM!</button>
+            <button id="nao" onmouseover="foge()">NÃO</button>
+        </div>
+    </div>
+
+    <div id="mensagem-final">
+        <h2>Sabia que diria sim! ❤️💍</h2>
+        <p>Preparada para a nossa melhor aventura?</p>
+    </div>
+
+    <script>
+        let fugiu = false;
+
+        function foge() {
+            const btnNao = document.getElementById('nao');
+            
+            // Na primeira vez que o rato passa, mudamos para fixed para ele voar livre
+            if (!fugiu) {
+                btnNao.style.position = 'fixed';
+                fugiu = true;
+            }
+
+            const larguraTela = window.innerWidth;
+            const alturaTela = window.innerHeight;
+            const larguraBtn = btnNao.offsetWidth;
+            const alturaBtn = btnNao.offsetHeight;
+            const margem = 60;
+
+            const novoX = Math.random() * (larguraTela - larguraBtn - (margem * 2)) + margem;
+            const novoY = Math.random() * (alturaTela - alturaBtn - (margem * 2)) + margem;
+
+            btnNao.style.left = `${novoX}px`;
+            btnNao.style.top = `${novoY}px`;
+        }
+
+        function celebrar() {
+            // Esconde o conteúdo inicial
+            document.getElementById('conteudo').style.opacity = '0.2';
+            
+            // Mostra a mensagem final
+            const msg = document.getElementById('mensagem-final');
+            msg.style.display = 'block';
+
+            // Lança os fogos/confetes
+            const duracao = 5 * 1000;
+            const fim = Date.now() + duracao;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffffff']
+                });
+
+                if (Date.now() < fim) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
